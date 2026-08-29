@@ -19,25 +19,44 @@ from adapters import AutoAdapterModel
 from sklearn.preprocessing import normalize
 
 
+def read_csv_safe(file_path):
+    """ฟังก์ชันช่วยอ่านไฟล์ CSV ป้องกันปัญหา UnicodeDecodeError"""
+    encodings = ['utf-8', 'utf-8-sig', 'latin-1', 'cp1252']
+    for enc in encodings:
+        try:
+            return pd.read_csv(file_path, encoding=enc)
+        except (UnicodeDecodeError, Exception):
+            continue
+    raise ValueError(f"ไม่สามารถอ่านไฟล์ {file_path} ด้วย encoding ใดๆ ได้")
+
+
 def main():
     print("=========================================")
     print(" 1. DATA COLLECTION & MERGING")
     print("=========================================")
-    # อ่านไฟล์ CSV ทั้งหมดจากโฟลเดอร์ data/
-    csv_files = glob.glob("data/*.csv")
+    # ค้นหาไฟล์ CSV ทั้งในโฟลเดอร์ data และ Data
+    csv_files = glob.glob("data/*.csv") + glob.glob("Data/*.csv")
     if not csv_files:
-        print("❌ ไม่พบไฟล์ CSV ในโฟลเดอร์ data/ กรุณาตรวจสอบอีกครั้ง")
+        print("❌ ไม่พบไฟล์ CSV ในโฟลเดอร์ data/ หรือ Data/ กรุณาตรวจสอบอีกครั้ง")
         return
 
     df_list = []
     for file in csv_files:
         subject_name = os.path.basename(file).replace('.csv', '')
-        temp_df = pd.read_csv(file)
-        temp_df['subject_category'] = subject_name
-        df_list.append(temp_df)
+        try:
+            temp_df = read_csv_safe(file)
+            temp_df['subject_category'] = subject_name
+            df_list.append(temp_df)
+            print(f"  - โหลดไฟล์สำเร็จ: {os.path.basename(file)} ({len(temp_df)} รายการ)")
+        except Exception as e:
+            print(f"  ❌ ไม่สามารถอ่านไฟล์ {file} ได้: {e}")
+
+    if not df_list:
+        print("❌ ไม่สามารถโหลดไฟล์ CSV ได้เลย")
+        return
 
     df_all = pd.concat(df_list, ignore_index=True)
-    print(f"จำนวนข้อมูลทั้งหมดก่อน Clean: {len(df_all)} รายการ")
+    print(f"\nจำนวนข้อมูลทั้งหมดก่อน Clean: {len(df_all)} รายการ")
 
     # เลือกเฉพาะคอลัมน์ที่โจทย์กำหนด
     selected_cols = {
@@ -47,6 +66,14 @@ def main():
         "Index Keywords": "index_keywords",
         "subject_category": "subject"
     }
+    
+    # ตรวจสอบว่าคอลัมน์ใน CSV ตรงกับที่กำหนดหรือไม่
+    missing_cols = [col for col in selected_cols.keys() if col not in df_all.columns]
+    if missing_cols:
+        print(f"❌ ไม่พบคอลัมน์ต่อไปนี้ในไฟล์ CSV: {missing_cols}")
+        print(f"คอลัมน์ที่มีอยู่ได้แก่: {list(df_all.columns)}")
+        return
+
     df = df_all[list(selected_cols.keys())].rename(columns=selected_cols)
 
     print("\n=========================================")

@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 750px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "font": {"color": "white"}, "id": "deep learning", "label": "deep learning", "shape": "dot", "size": 460.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "transfer learning", "label": "transfer learning", "shape": "dot", "size": 36.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "cnn", "label": "cnn", "shape": "dot", "size": 39.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "internet of things", "label": "internet of things", "shape": "dot", "size": 48.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "cybersecurity", "label": "cybersecurity", "shape": "dot", "size": 51.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "edge computing", "label": "edge computing", "shape": "dot", "size": 69.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "artificial intelligence", "label": "artificial intelligence", "shape": "dot", "size": 552.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "machine learning", "label": "machine learning", "shape": "dot", "size": 292.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "convolutional neural network", "label": "convolutional neural network", "shape": "dot", "size": 45.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "transformer", "label": "transformer", "shape": "dot", "size": 58.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "neural networks", "label": "neural networks", "shape": "dot", "size": 40.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "attention mechanism", "label": "attention mechanism", "shape": "dot", "size": 72.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "convolutional neural networks", "label": "convolutional neural networks", "shape": "dot", "size": 48.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "optimization", "label": "optimization", "shape": "dot", "size": 48.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "computer vision", "label": "computer vision", "shape": "dot", "size": 259.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "multimodal fusion", "label": "multimodal fusion", "shape": "dot", "size": 36.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "explainable ai", "label": "explainable ai", "shape": "dot", "size": 51.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "natural language processing", "label": "natural language processing", "shape": "dot", "size": 42.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "eeg", "label": "eeg", "shape": "dot", "size": 37.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "object detection", "label": "object detection", "shape": "dot", "size": 61.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "pattern recognition", "label": "pattern recognition", "shape": "dot", "size": 70.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "vision transformer", "label": "vision transformer", "shape": "dot", "size": 48.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "image processing", "label": "image processing", "shape": "dot", "size": 34.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "multimodal learning", "label": "multimodal learning", "shape": "dot", "size": 40.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "anomaly detection", "label": "anomaly detection", "shape": "dot", "size": 42.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "computer-aided design", "label": "computer-aided design", "shape": "dot", "size": 34.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "reinforcement learning", "label": "reinforcement learning", "shape": "dot", "size": 67.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "federated learning", "label": "federated learning", "shape": "dot", "size": 88.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "molecular docking", "label": "molecular docking", "shape": "dot", "size": 60.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "blockchain", "label": "blockchain", "shape": "dot", "size": 39.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "intrusion detection", "label": "intrusion detection", "shape": "dot", "size": 30.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "large language models", "label": "large language models", "shape": "dot", "size": 78.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "generative ai", "label": "generative ai", "shape": "dot", "size": 45.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "higher education", "label": "higher education", "shape": "dot", "size": 37.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "educational technology", "label": "educational technology", "shape": "dot", "size": 34.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "virtual reality", "label": "virtual reality", "shape": "dot", "size": 51.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "augmented reality", "label": "augmented reality", "shape": "dot", "size": 31.5}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "graph neural networks", "label": "graph neural networks", "shape": "dot", "size": 66.0}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "generative artificial intelligence", "label": "generative artificial intelligence", "shape": "dot", "size": 45.0}]);
+                  edges = new vis.DataSet([{"from": "deep learning", "to": "transfer learning", "width": 5}, {"from": "deep learning", "to": "cnn", "width": 10}, {"from": "deep learning", "to": "internet of things", "width": 4}, {"from": "deep learning", "to": "cybersecurity", "width": 3}, {"from": "deep learning", "to": "edge computing", "width": 3}, {"from": "deep learning", "to": "artificial intelligence", "width": 27}, {"from": "deep learning", "to": "machine learning", "width": 26}, {"from": "deep learning", "to": "convolutional neural network", "width": 6}, {"from": "deep learning", "to": "transformer", "width": 9}, {"from": "deep learning", "to": "neural networks", "width": 4}, {"from": "deep learning", "to": "attention mechanism", "width": 14}, {"from": "deep learning", "to": "convolutional neural networks", "width": 8}, {"from": "deep learning", "to": "optimization", "width": 4}, {"from": "deep learning", "to": "computer vision", "width": 47}, {"from": "deep learning", "to": "multimodal fusion", "width": 7}, {"from": "deep learning", "to": "explainable ai", "width": 5}, {"from": "deep learning", "to": "natural language processing", "width": 3}, {"from": "deep learning", "to": "eeg", "width": 6}, {"from": "deep learning", "to": "object detection", "width": 9}, {"from": "deep learning", "to": "pattern recognition", "width": 10}, {"from": "deep learning", "to": "vision transformer", "width": 12}, {"from": "deep learning", "to": "image processing", "width": 4}, {"from": "deep learning", "to": "multimodal learning", "width": 5}, {"from": "deep learning", "to": "anomaly detection", "width": 3}, {"from": "deep learning", "to": "computer-aided design", "width": 5}, {"from": "transfer learning", "to": "edge computing", "width": 3}, {"from": "transfer learning", "to": "machine learning", "width": 3}, {"from": "machine learning", "to": "reinforcement learning", "width": 3}, {"from": "machine learning", "to": "federated learning", "width": 4}, {"from": "machine learning", "to": "cybersecurity", "width": 4}, {"from": "machine learning", "to": "computer vision", "width": 15}, {"from": "machine learning", "to": "internet of things", "width": 3}, {"from": "machine learning", "to": "artificial intelligence", "width": 36}, {"from": "machine learning", "to": "optimization", "width": 3}, {"from": "machine learning", "to": "eeg", "width": 4}, {"from": "machine learning", "to": "convolutional neural network", "width": 4}, {"from": "machine learning", "to": "pattern recognition", "width": 5}, {"from": "machine learning", "to": "molecular docking", "width": 6}, {"from": "machine learning", "to": "natural language processing", "width": 3}, {"from": "reinforcement learning", "to": "federated learning", "width": 3}, {"from": "reinforcement learning", "to": "edge computing", "width": 3}, {"from": "federated learning", "to": "internet of things", "width": 4}, {"from": "federated learning", "to": "explainable ai", "width": 6}, {"from": "federated learning", "to": "edge computing", "width": 7}, {"from": "federated learning", "to": "blockchain", "width": 6}, {"from": "federated learning", "to": "anomaly detection", "width": 4}, {"from": "federated learning", "to": "intrusion detection", "width": 4}, {"from": "federated learning", "to": "cybersecurity", "width": 7}, {"from": "internet of things", "to": "blockchain", "width": 3}, {"from": "internet of things", "to": "artificial intelligence", "width": 5}, {"from": "internet of things", "to": "computer vision", "width": 3}, {"from": "internet of things", "to": "intrusion detection", "width": 3}, {"from": "internet of things", "to": "cybersecurity", "width": 3}, {"from": "explainable ai", "to": "artificial intelligence", "width": 3}, {"from": "artificial intelligence", "to": "computer vision", "width": 15}, {"from": "artificial intelligence", "to": "natural language processing", "width": 4}, {"from": "artificial intelligence", "to": "optimization", "width": 4}, {"from": "artificial intelligence", "to": "convolutional neural networks", "width": 3}, {"from": "artificial intelligence", "to": "large language models", "width": 11}, {"from": "artificial intelligence", "to": "attention mechanism", "width": 3}, {"from": "artificial intelligence", "to": "generative ai", "width": 7}, {"from": "artificial intelligence", "to": "neural networks", "width": 3}, {"from": "artificial intelligence", "to": "higher education", "width": 5}, {"from": "artificial intelligence", "to": "educational technology", "width": 7}, {"from": "artificial intelligence", "to": "virtual reality", "width": 4}, {"from": "artificial intelligence", "to": "augmented reality", "width": 3}, {"from": "artificial intelligence", "to": "computer-aided design", "width": 4}, {"from": "computer vision", "to": "convolutional neural networks", "width": 8}, {"from": "computer vision", "to": "multimodal fusion", "width": 3}, {"from": "computer vision", "to": "attention mechanism", "width": 3}, {"from": "computer vision", "to": "pattern recognition", "width": 28}, {"from": "computer vision", "to": "object detection", "width": 11}, {"from": "computer vision", "to": "image processing", "width": 4}, {"from": "computer vision", "to": "convolutional neural network", "width": 3}, {"from": "edge computing", "to": "attention mechanism", "width": 4}, {"from": "anomaly detection", "to": "graph neural networks", "width": 3}, {"from": "anomaly detection", "to": "cybersecurity", "width": 3}, {"from": "intrusion detection", "to": "cybersecurity", "width": 7}, {"from": "convolutional neural networks", "to": "pattern recognition", "width": 3}, {"from": "convolutional neural network", "to": "attention mechanism", "width": 3}, {"from": "convolutional neural network", "to": "pattern recognition", "width": 3}, {"from": "convolutional neural network", "to": "vision transformer", "width": 3}, {"from": "attention mechanism", "to": "eeg", "width": 3}, {"from": "attention mechanism", "to": "vision transformer", "width": 4}, {"from": "augmented reality", "to": "virtual reality", "width": 4}, {"from": "large language models", "to": "generative artificial intelligence", "width": 4}, {"from": "pattern recognition", "to": "image processing", "width": 3}, {"from": "generative ai", "to": "educational technology", "width": 4}, {"from": "generative artificial intelligence", "to": "higher education", "width": 4}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
